@@ -2,7 +2,14 @@
 
 ## 1. Objective
 
-The main objective of this project is to develop a functional **DHCP server** and a **DHCP client**. The server must be able to handle requests from any client connected to the network, dynamically assigning IP addresses and necessary network parameters. The client must be able to request an IP address from the server and communicate with it to obtain, renew, or release network configurations as needed.
+The primary goal of this project is to develop a **Message-Oriented Middleware (MOM)** that supports two types of communication:
+
+1. **N:1 Communication (Queue-Based Messaging)** – Multiple senders push messages to a single queue, and only one receiver processes them.
+2. **N:M Communication (Topic-Based Messaging - Publish/Subscribe)** – Multiple senders publish messages to a topic, which are received simultaneously by multiple subscribers.
+
+Additionally, the implementation must support a **distributed deployment across a cluster**, initially consisting of **three nodes**, each running its own instance of the MOM service. Each instance will manage its own queues and topics while also maintaining a backup of those from other nodes to ensure **data replication and fault tolerance**.
+
+To enhance scalability and reliability, **message partitioning** will be implemented, distributing different queues and topics across multiple MOM instances. This will optimize load balancing and improve the overall resilience of the system.
 
 ## 2. Introduction
 

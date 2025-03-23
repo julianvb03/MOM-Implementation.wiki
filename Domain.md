@@ -16,6 +16,9 @@ To enhance scalability and availability, **message partitioning** will be implem
 ### MOM Responsibilities:
 
 - The **MOM should expose a REST-like API** as an interface that clients can use to interact with the middleware, including **connection handling, message sending, message receiving, and disconnection**, all with proper authentication mechanisms.
+  - For **message receiving**, the MOM must support at least one of the follow configurable reception modes:  
+    - **Pull-based**, where the client explicitly requests available messages.  
+    - **Push/event-based**, where the MOM delivers messages to subscribed clients as soon as they are available.
 
 - **Communication between multiple MOM instances** should be handled via **gRPC**, ensuring secure interactions with an appropriate authentication system.
 
@@ -30,11 +33,15 @@ To enhance scalability and availability, **message partitioning** will be implem
 
 - The **MOM should be able to detect when another instance loses connection** and handle failures accordingly.
 
-- The **MOM should implement a replication strategy** where each local queue and topic is **backed up on another node**. This ensures that if the primary instance loses connection, the backup instance can take over seamlessly.
+- The **MOM should implement a replication strategy** where each local queue is **backed up on another node**. This ensures that if the primary instance loses connection, the backup instance can take over seamlessly.
 
 - When performing **a search for a queue or topic**, the **MOM should first attempt to retrieve the data from the original instance**. If the primary instance is unavailable, it should automatically **fallback to a replicated instance** to retrieve the data.
 
+- The MOM must implement a failover mechanism that, in the event of a primary instance failure, automatically redirects client requests to a backup instance with the necessary information to ensure service continuity without message loss or interruptions.
 
+- The MOM must define its failback policy, specifying whether it will be:
 
+  - **Stateful**: The previous client state (sessions, pending messages, etc.) is restored when the primary instance is brought back online.
 
-### Client Responsibilities:
+  - **Stateless**: The client must reconnect and manually reestablish its context, as the state is not transferred.
+

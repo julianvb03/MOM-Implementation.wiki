@@ -16,7 +16,7 @@ To enhance scalability and availability, **message partitioning** will be implem
 ### MOM Responsibilities:
 
 - The **MOM should expose a REST-like API** as an interface that clients can use to interact with the middleware, including **connection handling, message sending, message receiving, and disconnection**, all with proper authentication mechanisms.
-  - For **message receiving**, the MOM must support at least one of the follow configurable reception modes:  
+  - For **message receiving**, the MOM must support at least one of the follow reception modes:  
     - **Pull-based**, where the client explicitly requests available messages.  
     - **Push/event-based**, where the MOM delivers messages to subscribed clients as soon as they are available.
 
@@ -45,3 +45,24 @@ To enhance scalability and availability, **message partitioning** will be implem
 
   - **Stateless**: The client must reconnect and manually reestablish its context, as the state is not transferred.
 
+### 3. Implementation Decisions
+ 
+- Message Reception Modes: support for pull, push, or dual mode.
+
+- Queue/Topic Partitioning Policy: for example, hash-based partitioning.
+
+- Metadata Coordination: use of coordination systems (a commercial example is Rkaf) or implementation of a ZooKeeper.
+
+- Configuration Management: static or dynamic approach.
+
+- Authentication and Authorization: for example OAuth 2.0 with JWT + mTLS for internal communication.
+
+- Replication Strategy: for example Full Synchronous, Full Asynchronous, Multi-Leader etc.
+
+- Fault Tolerance: for example healthcheck-based detection + automatic redirection.
+
+- Failback Policy: stateful or stateless.
+
+- Message Storage: using memory, disk, or a hybrid approach.
+
+- Load Balancing: for example client-side load balancing with DNS discovery.

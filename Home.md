@@ -5,6 +5,8 @@ Project for the TET Course from EAFIT University
 - [Developers](#developers)
 - [Introduction](#introduction)
 - [Project Domain Information](Domain)
+- [Understanding MOM and gRCP](Definition)
+- [Architecture](Architecture)
 - [Project Structure](#project-structure)
 - [Contribution](#contribution)
 - [Contact](#contact)

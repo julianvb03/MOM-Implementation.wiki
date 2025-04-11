@@ -4,6 +4,7 @@ Project for the TET Course from EAFIT University
 ## Content Table
 - [Developers](#developers)
 - [Introduction](#introduction)
+- [Project Domain Information](#Domain)
 - [Project Structure](#project-structure)
 - [Contribution](#contribution)
 - [Contact](#contact)

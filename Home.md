@@ -8,6 +8,7 @@ Project for the TET Course from EAFIT University
 - [Understanding MOM and gRCP](Definition)
 - [Architecture](Architecture)
 - [Project Structure](#project-structure)
+- [Video Presentation](#video-presentation)
 - [Contribution](#contribution)
 - [Contact](#contact)
 
@@ -20,7 +21,7 @@ Project for the TET Course from EAFIT University
 
 ## Introduction
 
-This is the repository for the first project of the Topics of Telematics course at EAFIT University. The project is a REST API for the implementation of a MOM middleware. The MOMs are used with replication and partitioning. Communication between MOMs is through gRPC and between client-mom is through REST. 
+This is the repository for the first project of the Topics of Telematics course at EAFIT University. The project is a REST API for the implementation of a MOM middleware. The MOMs are used with replication and partitioning. Communication between MOMs is through gRPC and between client-mom is video-presentationthrough REST. 
 ## Project Structure
 
 ```bash
@@ -33,6 +34,10 @@ This is the repository for the first project of the Topics of Telematics course 
 ├── .gitignore # Files to ignore when pushing to the repo. \
 └── README.md # This README. \
 ```
+
+## Video Presentation
+
+[Link to video presentating the project](#)
 
 ## Contribution
 

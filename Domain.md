@@ -1,5 +1,10 @@
 # Problem Domain Document
 
+## Content Table
+- [1. Objective](#1-objective)
+- [2. Introduction](#2-introduction)
+  - [MOM Responsibilities:](#mom-responsibilities)
+- [3. Implementation Decisions](#3-implementation-decisions)
 ## 1. Objective
 
 The primary goal of this project is to develop a **Message-Oriented Middleware (MOM)** that supports two types of communication:
@@ -45,7 +50,7 @@ To enhance scalability and availability, **message partitioning** will be implem
 
   - **Stateless**: The client must reconnect and manually reestablish its context, as the state is not transferred.
 
-### 3. Implementation Decisions
+## 3. Implementation Decisions
  
 - Message Reception Modes: support for pull, push, or dual mode.
 

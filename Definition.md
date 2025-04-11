@@ -1,5 +1,19 @@
 # Understanding MOM and gRPC
 
+## Content Table
+- [Introduction](#introduction)
+- [What is MOM?](#what-is-mom)
+  - [Definition](#definition)
+  - [Core Components](#core-components)
+  - [How MOM Works](#how-mom-works)
+- [What is gRPC?](#what-is-grpc)
+    - [Definition](#definition-1)
+    - [Core Components](#core-components-1)
+    - [How gRPC Works](#how-grpc-works)
+    - [Advantages of gRPC](#advantages-of-grpc)
+- [MOM vs. gRPC: A Comparison](#mom-vs-grpc-a-comparison)
+  - [When to Use Each](#when-to-use-each)
+
 ## Introduction
 This page explores two powerful paradigms in distributed systems: **Message-Oriented Middleware (MOM)** and **gRPC**. MOM provides a robust framework for asynchronous communication between applications, while gRPC offers a high-performance, strongly-typed RPC (Remote Procedure Call) mechanism for synchronous interactions. Together, they can complement each other in building scalable, reliable systems. This documentation connects these concepts to the **MOM Server** project—a FastAPI application designed to manage message queues and topics, deployed on AWS EC2 with Docker, Redis, ZooKeeper, and NGINX.
 
@@ -19,25 +33,6 @@ Message-oriented middleware (MOM) is a software infrastructure that enables asyn
 2. The **MOM broker** (e.g., Redis, RabbitMQ, Kafka) stores the message.
 3. **Consumers** retrieve or subscribe to messages asynchronously.
 4. Messages are processed at the consumer’s pace, ensuring reliability and fault tolerance.
-
-### MOM in the MOM Server Project
-In our project, MOM is implemented using:
-- **FastAPI**: The API layer for creating and managing queues (`mom:queues:<name>`) and topics (`mom:topics:<name>`).
-- **Redis**: The primary message store, handling queues (lists), topics (pub/sub with offsets), metadata (hashes), and subscribers (sets).
-- **ZooKeeper**: Likely used for coordination, such as managing distributed subscribers or offsets.
-- **Key Patterns**:
-  - Queues: `mom:queues:<name>`, `mom:queues:<name>:metadata`, `mom:queues:<name>:subscribers`
-  - Topics: `mom:topics:<name>`, `mom:topics:<name>:metadata`, `mom:topics:<name>:offsets`, `mom:topics:<name>:messages`, `mom:topics:<name>:subscribers`
-
-Example Redis interaction:
-```bash
-# Create a queue
-redis> RPUSH mom:queues:queue-example "message1"
-# Add metadata
-redis> HSET mom:queues:queue-example:metadata "created" "2025-04-11"
-# Subscribe users
-redis> SADD mom:queues:queue-example:subscribers "user1" "user2"
-```
 
 ## What is gRPC?
 

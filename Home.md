@@ -7,6 +7,7 @@ Project for the TET Course from EAFIT University
 - [Project Domain Information](Domain)
 - [Understanding MOM and gRCP](Definition)
 - [Architecture](Architecture)
+- [Functional and Non-Functional Requirements](Requirements)
 - [Project Tasks](https://github.com/users/julianvb03/projects/6/views/6)
 - [Project Structure](#project-structure)
 - [Video Presentation](#video-presentation)

@@ -31,40 +31,7 @@ Key interactions:
 
 The following diagram illustrates the system architecture (Note: Replace this with an actual diagram in your Wiki using a tool like Mermaid or Draw.io):
 
-```mermaid
-graph TD
-    A[Client] -->|REST API| B[NGINX Load Balancer]
-    B -->|least_conn| C1[MOM Instance 1]
-    B -->|least_conn| C2[MOM Instance 2]
-    B -->|least_conn| C3[MOM Instance 3]
-    
-    C1 --> D1[Local Redis 1]
-    C2 --> D2[Local Redis 2]
-    C3 --> D3[Local Redis 3]
-    
-    C1 -->|gRPC Replication| C2
-    C1 -->|gRPC Replication| C3
-    C2 -->|gRPC Replication| C1
-    C2 -->|gRPC Replication| C3
-    C3 -->|gRPC Replication| C1
-    C3 -->|gRPC Replication| C2
-    
-    C1 --> E[ZooKeeper Cluster]
-    C2 --> E
-    C3 --> E
-    
-    C1 --> F[Centralized Users DB]
-    C2 --> F
-    C3 --> F
-    
-    C1 --> G[Centralized Backup DB]
-    C2 --> G
-    C3 --> G
-    
-    E -->|Failover/Failback| C1
-    E -->|Failover/Failback| C2
-    E -->|Failover/Failback| C3
-```
+https://drive.google.com/file/d/1dMI5pt-zb3-6fGOj3wS2n5AbqVAasvdI/view
 
 - **Legend**:
   - **C1, C2, C3**: MOM instances running FastAPI and gRPC servers.

@@ -29,16 +29,9 @@ Key interactions:
 
 ### Architecture Diagram
 
-The following diagram illustrates the system architecture (Note: Replace this with an actual diagram in your Wiki using a tool like Mermaid or Draw.io):
+The following diagram illustrates the system architecture:
 
 https://drive.google.com/file/d/1dMI5pt-zb3-6fGOj3wS2n5AbqVAasvdI/view
-
-- **Legend**:
-  - **C1, C2, C3**: MOM instances running FastAPI and gRPC servers.
-  - **D1, D2, D3**: Local Redis instances for message storage.
-  - **E**: ZooKeeper for coordination and partitioning.
-  - **F**: Centralized Redis for users.
-  - **G**: Centralized Redis for backups.
 
 ## Programming Decisions
 

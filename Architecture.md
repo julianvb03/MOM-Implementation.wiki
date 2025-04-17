@@ -32,6 +32,7 @@ Key interactions:
 The following diagram illustrates the system architecture:
 
 https://drive.google.com/file/d/1dMI5pt-zb3-6fGOj3wS2n5AbqVAasvdI/view
+
 ![Arquitectura drawio](https://github.com/user-attachments/assets/38c57c87-a6b2-4bd7-89ad-abafe33f9584)
 
 
